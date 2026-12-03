@@ -1,0 +1,28 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Build outputs and temporary packaging directories
+/.build/
+/DerivedData/
+/build/
+/.flopip-build.*/
+/FloPiP.app/
+# Do not track leftover outputs from earlier builds.
+/.openfloat-build.*/
+/OpenFloatMac.app/
+*.dSYM/
+*.dSYM.zip
+
+# Local SwiftPM and Xcode settings (keep shared settings and Package.resolved)
+/.swiftpm/xcode/package.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+
+# Local editor settings and backups
+/.vscode/
+/.idea/
+*.swp
+*~

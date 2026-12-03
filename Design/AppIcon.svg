@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#64CBFA"/>
+      <stop offset=".48" stop-color="#329DF4"/>
+      <stop offset="1" stop-color="#1273DC"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0556B6" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0%" y1="0%" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EDF7FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M322 84H702C852 84 940 172 940 322V702C940 852 852 940 702 940H322C172 940 84 852 84 702V322C84 172 172 84 322 84Z" fill="url(#tile)" stroke="url(#edge)" stroke-width="4"/>
+  <path d="M684 477V420C684 376 656 348 612 348H348C304 348 276 376 276 420V589C276 633 304 661 348 661H479" fill="none" stroke="url(#window)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="524" y="524" width="238" height="174" rx="39" fill="url(#window)"/>
+</svg>
