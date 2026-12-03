@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="winShadow" x="-5%" y="-5%" width="110%" height="112%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Backdrop -->
+  <rect width="920" height="600" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- App Window Container -->
+  <g filter="url(#winShadow)" transform="translate(30, 24)">
+    <rect width="860" height="552" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+
+    <!-- Sidebar Background -->
+    <path d="M12 0 H206 V506 H0 V12 A12 12 0 0 1 12 0 Z" fill="#202024"/>
+    <line x1="206" y1="0" x2="206" y2="552" stroke="#2e2e34" stroke-width="1"/>
+
+    <!-- Window Traffic Lights -->
+    <circle cx="22" cy="18" r="6" fill="#ff5f57"/>
+    <circle cx="42" cy="18" r="6" fill="#febc2e"/>
+    <circle cx="62" cy="18" r="6" fill="#28c840"/>
+
+    <!-- Brand Header in Sidebar -->
+    <g transform="translate(22, 42)">
+      <rect width="42" height="42" rx="10" fill="url(#brandGrad)"/>
+      <rect x="9" y="10" width="24" height="17" rx="3" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <rect x="19" y="17" width="12" height="9" rx="2" fill="#ffffff"/>
+      <text x="54" y="19" fill="#f4f4f5" font-size="14" font-weight="600">FloPiP</text>
+      <text x="54" y="35" fill="#a1a1aa" font-size="11">悬浮窗工作台</text>
+    </g>
+
+    <!-- Sidebar Navigation: 工作台 -->
+    <text x="24" y="116" fill="#71717a" font-size="11" font-weight="600">工作台</text>
+    <!-- Active Item: 概览 -->
+    <g transform="translate(14, 124)">
+      <rect width="178" height="34" rx="8" fill="#2563eb" fill-opacity="0.18"/>
+      <rect x="10" y="9" width="7" height="7" rx="1.5" fill="#3b82f6"/>
+      <rect x="19" y="9" width="7" height="7" rx="1.5" fill="#3b82f6"/>
+      <rect x="10" y="18" width="7" height="7" rx="1.5" fill="#3b82f6"/>
+      <rect x="19" y="18" width="7" height="7" rx="1.5" fill="#3b82f6"/>
+      <text x="36" y="22" fill="#f4f4f5" font-size="13" font-weight="600">概览</text>
+    </g>
+    <!-- 活跃悬浮窗 -->
+    <g transform="translate(14, 162)">
+      <rect x="10" y="10" width="16" height="13" rx="2" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <rect x="17" y="15" width="8" height="6" rx="1" fill="#a1a1aa"/>
+      <text x="36" y="22" fill="#d4d4d8" font-size="13">活跃悬浮窗</text>
+      <text x="166" y="22" fill="#a1a1aa" font-size="11" text-anchor="end" font-family="monospace">3</text>
+    </g>
+
+    <!-- Sidebar Navigation: 来源 -->
+    <text x="24" y="226" fill="#71717a" font-size="11" font-weight="600">来源</text>
+    <g transform="translate(14, 234)">
+      <rect x="10" y="9" width="16" height="14" rx="2" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <text x="36" y="21" fill="#d4d4d8" font-size="13">VNC 主机</text>
+      <text x="166" y="21" fill="#a1a1aa" font-size="11" text-anchor="end" font-family="monospace">3</text>
+    </g>
+    <g transform="translate(14, 270)">
+      <rect x="10" y="9" width="16" height="14" rx="2" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <text x="36" y="21" fill="#d4d4d8" font-size="13">本地窗口</text>
+      <text x="166" y="21" fill="#a1a1aa" font-size="11" text-anchor="end" font-family="monospace">12</text>
+    </g>
+    <g transform="translate(14, 306)">
+      <rect x="10" y="9" width="16" height="14" rx="2" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <text x="36" y="21" fill="#d4d4d8" font-size="13">显示器</text>
+      <text x="166" y="21" fill="#a1a1aa" font-size="11" text-anchor="end" font-family="monospace">2</text>
+    </g>
+
+    <!-- Main Content Header -->
+    <g transform="translate(207, 0)">
+      <path d="M0 0 H641 A12 12 0 0 1 653 12 V88 H0 Z" fill="#1c1c20"/>
+      <text x="26" y="42" fill="#f4f4f5" font-size="24" font-weight="600">概览</text>
+      <text x="26" y="66" fill="#a1a1aa" font-size="13">把窗口、屏幕区域和贴图留在手边。</text>
+
+      <!-- + 新建悬浮窗 Button -->
+      <g transform="translate(518, 28)">
+        <rect width="110" height="34" rx="8" fill="#2563eb" fill-opacity="0.2" stroke="#3b82f6" stroke-opacity="0.4"/>
+        <text x="55" y="22" fill="#60a5fa" font-size="13" font-weight="600" text-anchor="middle">＋ 新建悬浮窗</text>
+      </g>
+      <line x1="0" y1="88" x2="653" y2="88" stroke="#2e2e34" stroke-width="1"/>
+
+      <!-- 快速开始 Section -->
+      <text x="26" y="118" fill="#f4f4f5" font-size="14" font-weight="600">快速开始</text>
+
+      <!-- 2x2 Action Cards Grid -->
+      <!-- Card 1: 应用窗口 -->
+      <g transform="translate(26, 130)">
+        <rect width="294" height="66" rx="12" fill="#232329" stroke="#3f3f46" stroke-width="1"/>
+        <rect x="12" y="13" width="40" height="40" rx="10" fill="#2563eb" fill-opacity="0.15"/>
+        <rect x="22" y="24" width="20" height="16" rx="2.5" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+        <text x="64" y="30" fill="#f4f4f5" font-size="13" font-weight="600">应用窗口</text>
+        <text x="64" y="48" fill="#a1a1aa" font-size="11">实时跟随选中的应用窗口</text>
+        <rect x="226" y="22" width="42" height="22" rx="5" fill="#18181b"/>
+        <text x="247" y="37" fill="#a1a1aa" font-size="11" font-family="monospace" text-anchor="middle">⌥⌘P</text>
+      </g>
+
+      <!-- Card 2: 截屏贴图 -->
+      <g transform="translate(332, 130)">
+        <rect width="295" height="66" rx="12" fill="#232329" stroke="#3f3f46" stroke-width="1"/>
+        <rect x="12" y="13" width="40" height="40" rx="10" fill="#9333ea" fill-opacity="0.18"/>
+        <circle cx="32" cy="33" r="6" fill="none" stroke="#c084fc" stroke-width="1.8"/>
+        <text x="64" y="30" fill="#f4f4f5" font-size="13" font-weight="600">截屏贴图</text>
+        <text x="64" y="48" fill="#a1a1aa" font-size="11">截取窗口或区域并置顶</text>
+        <rect x="226" y="22" width="42" height="22" rx="5" fill="#18181b"/>
+        <text x="247" y="37" fill="#a1a1aa" font-size="11" font-family="monospace" text-anchor="middle">⇧⌘S</text>
+      </g>
+
+      <!-- Card 3: 实时区域 -->
+      <g transform="translate(26, 206)">
+        <rect width="294" height="66" rx="12" fill="#232329" stroke="#3f3f46" stroke-width="1"/>
+        <rect x="12" y="13" width="40" height="40" rx="10" fill="#0d9488" fill-opacity="0.18"/>
+        <rect x="22" y="23" width="20" height="18" rx="2" stroke="#2dd4bf" stroke-width="1.8" stroke-dasharray="4 2" fill="none"/>
+        <text x="64" y="30" fill="#f4f4f5" font-size="13" font-weight="600">实时区域</text>
+        <text x="64" y="48" fill="#a1a1aa" font-size="11">框选屏幕局部并实时更新</text>
+        <rect x="226" y="22" width="42" height="22" rx="5" fill="#18181b"/>
+        <text x="247" y="37" fill="#a1a1aa" font-size="11" font-family="monospace" text-anchor="middle">⇧⌘R</text>
+      </g>
+
+      <!-- Card 4: 剪贴板贴图 -->
+      <g transform="translate(332, 206)">
+        <rect width="295" height="66" rx="12" fill="#232329" stroke="#3f3f46" stroke-width="1"/>
+        <rect x="12" y="13" width="40" height="40" rx="10" fill="#db2777" fill-opacity="0.18"/>
+        <rect x="24" y="23" width="16" height="20" rx="2" fill="none" stroke="#f472b6" stroke-width="1.8"/>
+        <text x="64" y="30" fill="#f4f4f5" font-size="13" font-weight="600">剪贴板贴图</text>
+        <text x="64" y="48" fill="#a1a1aa" font-size="11">将图片或文字变成悬浮贴图</text>
+        <rect x="226" y="22" width="42" height="22" rx="5" fill="#18181b"/>
+        <text x="247" y="37" fill="#a1a1aa" font-size="11" font-family="monospace" text-anchor="middle">⇧⌘V</text>
+      </g>
+
+      <line x1="26" y1="290" x2="627" y2="290" stroke="#2e2e34" stroke-width="1"/>
+
+      <!-- 活跃悬浮窗 Section Header -->
+      <text x="26" y="318" fill="#f4f4f5" font-size="14" font-weight="600">活跃悬浮窗</text>
+      <text x="104" y="318" fill="#a1a1aa" font-size="12" font-family="monospace">3</text>
+
+      <g transform="translate(454, 299)">
+        <rect width="80" height="26" rx="6" fill="#27272a" stroke="#3f3f46"/>
+        <text x="40" y="17" fill="#e4e4e7" font-size="11" text-anchor="middle">⊞ 网格排列</text>
+      </g>
+      <g transform="translate(542, 299)">
+        <rect width="85" height="26" rx="6" fill="#27272a" stroke="#3f3f46"/>
+        <text x="42" y="17" fill="#e4e4e7" font-size="11" text-anchor="middle">⋯ 批量管理</text>
+      </g>
+
+      <!-- Session Row 1: 本地实时窗口 -->
+      <g transform="translate(26, 332)">
+        <rect width="601" height="52" rx="10" fill="#232329" stroke="#3b82f6" stroke-opacity="0.45"/>
+        <rect x="10" y="8" width="36" height="36" rx="8" fill="#2563eb" fill-opacity="0.16"/>
+        <circle cx="28" cy="26" r="5" fill="#22c55e"/>
+        <text x="58" y="22" fill="#f4f4f5" font-size="13" font-weight="600">Xcode — 编译日志与调试控制台</text>
+        <text x="58" y="39" fill="#a1a1aa" font-size="11">实时 · 正在捕获 (60 FPS) · 已启用保活屏防遮挡</text>
+        <rect x="462" y="14" width="46" height="24" rx="6" fill="#06b6d4" fill-opacity="0.25" stroke="#06b6d4"/>
+        <text x="485" y="30" fill="#67e8f9" font-size="11" font-weight="600" text-anchor="middle">互动</text>
+        <rect x="514" y="14" width="46" height="24" rx="6" fill="#27272a"/>
+        <text x="537" y="30" fill="#d4d4d8" font-size="11" text-anchor="middle">穿透</text>
+        <text x="580" y="31" fill="#a1a1aa" font-size="15" text-anchor="middle">⋯</text>
+      </g>
+
+      <!-- Session Row 2: VNC 远程桌面 -->
+      <g transform="translate(26, 392)">
+        <rect width="601" height="52" rx="10" fill="#232329" stroke="#f97316" stroke-opacity="0.45"/>
+        <rect x="10" y="8" width="36" height="36" rx="8" fill="#f97316" fill-opacity="0.16"/>
+        <circle cx="28" cy="26" r="5" fill="#f97316"/>
+        <text x="58" y="22" fill="#f4f4f5" font-size="13" font-weight="600">VNC · 办公室 Mac mini (mac-mini.local:5900)</text>
+        <text x="58" y="39" fill="#a1a1aa" font-size="11">VNC · RFB 003.889 注册用户直连 (30 FPS · Zlib 压缩)</text>
+        <rect x="462" y="14" width="46" height="24" rx="6" fill="#f97316" fill-opacity="0.25" stroke="#f97316"/>
+        <text x="485" y="30" fill="#fdba74" font-size="11" font-weight="600" text-anchor="middle">互动</text>
+        <rect x="514" y="14" width="46" height="24" rx="6" fill="#27272a"/>
+        <text x="537" y="30" fill="#d4d4d8" font-size="11" text-anchor="middle">穿透</text>
+        <text x="580" y="31" fill="#a1a1aa" font-size="15" text-anchor="middle">⋯</text>
+      </g>
+
+      <!-- Session Row 3: 截图贴图 -->
+      <g transform="translate(26, 452)">
+        <rect width="601" height="46" rx="10" fill="#232329" stroke="#a855f7" stroke-opacity="0.4"/>
+        <rect x="10" y="5" width="36" height="36" rx="8" fill="#a855f7" fill-opacity="0.16"/>
+        <circle cx="28" cy="23" r="5" fill="#c084fc"/>
+        <text x="58" y="20" fill="#f4f4f5" font-size="13" font-weight="600">截屏贴图 #1 — 接口签名参数对照表</text>
+        <text x="58" y="36" fill="#a1a1aa" font-size="11">贴图 · 静态贴图 (1120×680) · 支持一键 Vision OCR 取词</text>
+        <rect x="514" y="11" width="46" height="24" rx="6" fill="#27272a"/>
+        <text x="537" y="27" fill="#d4d4d8" font-size="11" text-anchor="middle">穿透</text>
+        <text x="580" y="28" fill="#a1a1aa" font-size="15" text-anchor="middle">⋯</text>
+      </g>
+    </g>
+
+    <!-- Bottom Footer Bar -->
+    <line x1="0" y1="506" x2="860" y2="506" stroke="#2e2e34" stroke-width="1"/>
+    <!-- Left Footer Utility Menu -->
+    <g transform="translate(14, 513)">
+      <rect width="178" height="32" rx="8" fill="#27272a"/>
+      <text x="16" y="21" fill="#e4e4e7" font-size="12" font-weight="500">⋯  更多（布局 / 保活屏 / 快捷键）</text>
+    </g>
+    <!-- Right Footer Status -->
+    <g transform="translate(230, 515)">
+      <circle cx="8" cy="14" r="6" fill="#3b82f6" fill-opacity="0.2"/>
+      <text x="8" y="18" fill="#60a5fa" font-size="10" font-weight="700" text-anchor="middle">i</text>
+      <text x="22" y="18" fill="#a1a1aa" font-size="12">已开启 3 个并发悬浮窗 · 支持窗口右上角一键悬浮与按住 ⌃⌥H 临时让开</text>
+      <rect x="512" y="1" width="96" height="26" rx="13" fill="#27272a"/>
+      <text x="560" y="18" fill="#e4e4e7" font-size="11" font-weight="600" text-anchor="middle">活跃悬浮窗 3</text>
+    </g>
+  </g>
+</svg>
