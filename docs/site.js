@@ -1,6 +1,6 @@
 (() => {
   // 自定义域名时在这里填写完整的 GitHub 仓库地址，例如 https://github.com/OWNER/REPO。
-  const customRepository = '';
+  const customRepository = 'https://github.com/HelloWorldImJoe/FloPiP';
   const { hostname, pathname } = window.location;
   const owner = /^([a-z0-9-]+)\.github\.io$/i.exec(hostname)?.[1];
   const project = pathname.split('/').filter(Boolean)[0];
