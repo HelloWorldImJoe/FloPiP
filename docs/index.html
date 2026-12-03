@@ -3,44 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FloPiP 是一款免费的开源 macOS 工具，支持实时窗口悬浮、截图贴图和 VNC 远程桌面。">
+<meta name="description" content="FloPiP 是一款免费开源的 macOS 工具，将本地窗口、屏幕区域、截图贴图与 VNC 远程桌面变成跨桌面置顶的多窗口工作台，支持离线 OCR 与反向键鼠互动。">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
-<title>FloPiP — macOS 窗口悬浮工具</title>
+<meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FloPiP — macOS 多窗口画中画、截图贴图与 VNC 远程桌面">
+<meta property="og:description" content="实时窗口、截图贴图、离线 OCR 与 VNC 远程桌面，统一在跨桌面置顶的浮窗工作台中。">
+<title>FloPiP — macOS 多窗口画中画、截图贴图与 VNC 远程桌面</title>
 <link rel="icon" href="./assets/app-icon.png">
 <link rel="stylesheet" href="./style.css">
 <script src="./site.js" defer></script>
 </head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
-<header class="wrap top"><a class="brand" href="./"><img src="./assets/app-icon.png" alt="" width="36" height="36">FloPiP</a><nav aria-label="页面导航"><a href="#scenes">功能</a><a href="#install">安装</a><a data-repo hidden>GitHub ↗</a></nav></header>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="FloPiP 首页"><img src="./assets/app-icon.png" alt="" width="32" height="32">FloPiP</a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a class="nav-optional" href="#previews">界面</a>
+      <a class="nav-optional" href="#shortcuts">快捷键</a>
+      <a class="nav-optional" href="#privacy">权限</a>
+      <a href="#install">安装</a>
+      <a class="nav-repo" data-repo hidden>GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
 <main id="main">
-<section class="wrap hero" aria-labelledby="headline">
- <div class="hero-copy"><p class="eyebrow"><span></span> 免费开源 · macOS</p>
- <h1 id="headline">让窗口<br><em>保持置顶</em></h1>
- <p class="intro">将本地窗口、选定区域、截图或 VNC 远程桌面显示为置顶浮窗。支持自定义快捷键和保存浮窗布局。</p>
- <div class="actions"><a class="button main-button" href="#install">安装指南 <span aria-hidden="true">↘</span></a><a class="text-link" href="#scenes">查看功能</a></div>
- <p class="fine">MIT 许可证 · 无需注册</p></div>
- <figure class="hero-figure"><div class="desktop" aria-hidden="true">
-   <svg viewBox="0 0 720 540" preserveAspectRatio="xMidYMid slice" class="wallpaper" focusable="false"><defs><linearGradient id="desktop-gradient" x2="0%" y2="100%"><stop class="wallpaper-stop-top"/><stop class="wallpaper-stop-bottom" offset="100%"/></linearGradient></defs><path fill="url(#desktop-gradient)" d="M0 0h720v540H0z"/><path class="wallpaper-wave-1" d="M720 18v522H287C322 343 516 254 720 18Z"/><path class="wallpaper-wave-2" d="M720 151v389H97C275 475 419 256 720 151Z"/><path class="wallpaper-wave-3" d="M720 318v222H0C223 487 484 469 720 318Z"/></svg>
-   <div class="menustrip"><span>● &nbsp; 文档</span><span>周四 &nbsp; 15:42</span></div>
-   <div class="note-window"><div class="window-bar"><span class="traffic"><i></i><i></i><i></i></span><span>工作文档</span></div><div class="note-paper"><small>编辑区</small><p>项目笔记</p><i></i><i></i><i></i></div></div>
-   <div class="float-window"><div class="float-title"><span><i></i> 视频预览</span><span>↗</span></div><div class="record"><div class="disc"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 2.4v11.2L14 8z"/></svg></div><div><b>教程视频</b><small>正在播放</small></div></div><div class="progress"><i></i></div></div>
-   <div class="stage-label">置顶浮窗</div>
- </div><figcaption><span>本地窗口置顶预览</span><span>界面示意</span></figcaption></figure>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>免费开源 · macOS 15+</p>
+      <h1>让窗口<br><em>保持置顶</em></h1>
+      <p class="hero-lead">把本地窗口、屏幕局部、截图贴图与 VNC 远程桌面，统一成跨桌面置顶的多窗口工作台。支持 60 FPS 零拷贝渲染、离线 OCR 与反向键鼠互动。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">安装指南 <span aria-hidden="true">↘</span></a>
+        <a class="btn btn-secondary" href="#features">查看功能</a>
+      </div>
+      <ul class="hero-meta" aria-label="项目信息">
+        <li>Apple Silicon</li>
+        <li>Swift 6</li>
+        <li>MIT 许可证</li>
+        <li>无需注册</li>
+      </ul>
+      <p class="hero-note">屏幕捕获、截图与 OCR 均在本机完成，无云端上传与遥测。</p>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-frame">
+        <img src="./assets/screenshot-dashboard.svg" width="920" height="600" alt="FloPiP 悬浮窗工作台主界面：左侧为概览、新建入口与活跃浮窗列表，右侧同时显示本地窗口、VNC 远程桌面和截图贴图三个置顶浮窗。">
+      </div>
+      <figcaption><span>悬浮窗工作台 · 概览与多会话并发管理</span><span>界面示意</span></figcaption>
+    </figure>
+  </div>
 </section>
-<section class="wrap scenes" id="scenes" aria-labelledby="scenes-title">
- <div class="section-head"><p class="eyebrow">01 / 功能</p><h2 id="scenes-title">三种浮窗模式</h2><p>全局快捷键支持自定义。</p></div>
- <div class="scene-grid">
-  <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="30" height="23" rx="4"/><rect x="19" y="21" width="17" height="12" rx="2"/></svg><span class="index">01 / 实时窗口</span><h3>窗口与区域</h3><p>置顶显示本地窗口，或只捕获选定区域。</p><kbd>⌥ ⌘ P</kbd></article>
-  <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 7H8a1 1 0 0 0-1 1v6m19-7h6a1 1 0 0 1 1 1v6m-26 12v6a1 1 0 0 0 1 1h6m19-7v6a1 1 0 0 1-1 1h-6M13 27l6-7 4 4 4-5"/><circle cx="16" cy="15" r="2"/></svg><span class="index">02 / 截图贴图</span><h3>截图与剪贴板</h3><p>将截图或剪贴板内容转为贴图。支持复制画面、保存 PNG 和 OCR 文字识别。</p><kbd>⇧ ⌘ S</kbd></article>
-  <article><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="21" rx="4"/><path d="M20 28v6m-8 0h16m-13-17h10m-4-4 4 4-4 4"/></svg><span class="index">03 / VNC</span><h3>远程桌面</h3><p>置顶显示 VNC 远程桌面，支持远程键鼠操作，并按主机记录浮窗尺寸。</p><kbd>⇧ ⌘ K</kbd></article>
- </div>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>01 / 核心特性</p>
+      <h2 id="features-title">一个工作台，四种浮窗</h2>
+      <p class="lead">从实时窗口到远程主机，都在同一套跨桌面置顶的浮窗里完成。每个浮窗都能独立调整尺寸、透明度与鼠标穿透，实时源还可随时切换帧率。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M7 7h.01"/></svg>
+        </div>
+        <p class="feature-kicker">01 · 实时捕获</p>
+        <h3>实时窗口与区域</h3>
+        <p>多窗口跨桌面并发置顶，GPU 零拷贝直渲，帧率可在 1 / 5 / 15 / 30 / 60 FPS 间随时切换。支持系统单窗选择器、当前窗口一键悬浮与跟随源窗口的局部裁剪。</p>
+        <ul class="feature-tags">
+          <li>60 FPS</li><li>跨 Space</li><li>局部裁剪</li><li>反向键鼠</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <p class="feature-kicker">02 · 截图与取词</p>
+        <h3>截图贴图与离线 OCR</h3>
+        <p>框选截屏、剪贴板图片，或复制的代码与文本段落，都能立即变成置顶贴图。Vision 离线识别中、英、日文并写入剪贴板，画面也可一键保存 PNG。</p>
+        <ul class="feature-tags">
+          <li>⇧⌘S 截屏</li><li>⇧⌘V 剪贴板</li><li>中 / 英 / 日 OCR</li><li>PNG 导出</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </div>
+        <p class="feature-kicker">03 · 远程桌面</p>
+        <h3>原生 VNC 直连</h3>
+        <p>纯 Swift RFB 引擎直接连接远程主机，无需第三方客户端，也不需要本地录屏或辅助功能权限。浮窗中可直接点击、滚动与敲击键盘控制远端。</p>
+        <ul class="feature-tags">
+          <li>Type 30 / 2 / 1</li><li>Zlib 压缩</li><li>远程键鼠</li><li>连接诊断</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+        </div>
+        <p class="feature-kicker">04 · 工作流</p>
+        <h3>多浮窗协作增强</h3>
+        <p>悬停 0.65 秒临时放大并可单击固定，按住 ⌃⌥H 让开、命名布局保存与实验性保活屏，让多个浮窗在复杂桌面里也能各就各位，不打断当前工作。</p>
+        <ul class="feature-tags">
+          <li>0.65s 悬停放大</li><li>⌃⌥H 让开</li><li>命名布局</li><li>保活屏</li>
+        </ul>
+      </article>
+    </div>
+  </div>
 </section>
-<section class="wrap letter" aria-labelledby="letter-title"><div class="letter-inner"><p class="eyebrow">02 / 隐私</p><div><h2 id="letter-title">截图与 OCR<br>在本机处理</h2><p>无需注册。使用 VNC 时，应用会连接你配置的远程主机。</p></div></div></section>
-<section class="wrap install" id="install" aria-labelledby="install-title"><div><p class="eyebrow">03 / 开始使用</p><h2 id="install-title">从源码安装</h2><p>准备一台搭载 Apple 芯片的 Mac（macOS 15 或更新版本）及 Xcode 命令行构建工具。<a data-repo hidden>获取源码 ↗</a> 在源码目录运行：</p></div><div class="install-side"><div class="terminal"><div class="terminal-head"><span>终端</span><button type="button" id="copy" hidden>复制命令</button></div><pre><code id="commands">./build_app.sh
-open FloPiP.app</code></pre></div><p id="copy-status" class="fine" aria-live="polite"></p><p class="fine">实时捕获和互动的权限按场景授权。保活屏是实验功能；源应用停止绘制时，小窗仍可能停在最后一帧。</p></div></section>
+
+<section class="section" id="previews" aria-labelledby="previews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>02 / 界面预览</p>
+      <h2 id="previews-title">浮窗虽小，<br>操作都在手边</h2>
+      <p class="lead">从窗口右上角的一键悬浮，到 VNC 连接前的连通性诊断，常用操作都不需要离开当前工作。</p>
+    </div>
+
+    <div class="showcase-list">
+      <article class="showcase">
+        <div class="showcase-copy">
+          <p class="showcase-label">窗口右上角一键悬浮</p>
+          <h3>鼠标停一停，窗口就浮起来</h3>
+          <p>将鼠标停在任意普通窗口可见右上角约 0.55 秒，自动浮现不抢焦点的悬浮按钮；单击即可将该窗口转为跨桌面置顶浮窗。</p>
+          <ul>
+            <li>无需先打开主面板，也不打断当前输入</li>
+            <li>工具栏集成互动、穿透、定格、OCR 与保存 PNG</li>
+            <li>OCR、复制与导出均使用点击瞬间的帧快照，不含工具栏 UI</li>
+          </ul>
+        </div>
+        <figure class="showcase-media">
+          <div class="device">
+            <img src="./assets/screenshot-pip-toolbar.svg" width="920" height="500" alt="FloPiP 浮窗工具栏示意：窗口右上角悬停出现悬浮按钮，浮窗底部提供互动、穿透、帧率、OCR、截图与保存等操作。">
+          </div>
+        </figure>
+      </article>
+
+      <article class="showcase reverse">
+        <div class="showcase-copy">
+          <p class="showcase-label">VNC 远程桌面</p>
+          <h3>不装客户端，直连远程主机</h3>
+          <p>内置纯 Swift RFB 引擎，支持 Mac 账户（Type 30 / ARD）、标准 VNC 密码（Type 2）与免密（Type 1）三种认证，连接前即可完成诊断。</p>
+          <ul>
+            <li>测试 TCP 连通耗时、RFB 协议版本与账号密码</li>
+            <li>支持 Zlib、CopyRect、Raw 与 DesktopSize 编码</li>
+            <li>多主机库、批量测速、一键全开，按主机记忆尺寸并在启动时恢复浮窗</li>
+          </ul>
+        </div>
+        <figure class="showcase-media">
+          <div class="device">
+            <img src="./assets/screenshot-vnc-sheet.svg" width="800" height="560" alt="FloPiP VNC 连接面板示意：左侧为已保存主机库，右侧为地址、端口、身份验证与连接诊断结果。">
+          </div>
+        </figure>
+      </article>
+
+      <article class="showcase">
+        <div class="showcase-copy">
+          <p class="showcase-label">跟随裁剪 · 多源布局 · 保活屏</p>
+          <h3>源窗口怎么动，浮窗都跟得住</h3>
+          <p>局部裁剪绑定的是窗口归一化坐标，而不是屏幕绝对位置；源窗口移动、缩放或跨 Space 时，浮窗始终锁定同一相对区域。</p>
+          <ul>
+            <li>命名布局记录本地窗、VNC 与贴图的位置、尺寸、帧率与透明度，不保存 VNC 密码</li>
+            <li>按显示器相对锚点恢复，源窗口缺失时可单独重绑同应用新窗口</li>
+            <li>实验性保活屏把源窗口停放到虚拟显示器，关闭浮窗或退出时自动归位</li>
+          </ul>
+        </div>
+        <figure class="showcase-media">
+          <div class="device">
+            <img src="./assets/screenshot-layout-parking.svg" width="920" height="380" alt="FloPiP 工作流示意：跟随源窗口相对裁剪、多源浮窗布局保存，以及用虚拟显示器停放源窗口的保活屏。">
+          </div>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shortcuts" aria-labelledby="shortcuts-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>03 / 快捷键与手势</p>
+      <h2 id="shortcuts-title">手不用离开键盘</h2>
+      <p class="lead">全局与窗口快捷键可在「更多 → 快捷键设置…」中自定义；浮窗尺寸、透明度与位置则可以直接用触控板调整。</p>
+    </div>
+
+    <div class="keys-grid">
+      <div class="panel">
+        <h3>默认快捷键</h3>
+        <p class="panel-note">对所有浮窗生效，可在设置中重新录制。</p>
+        <table class="key-table">
+          <thead><tr><th scope="col">快捷键</th><th scope="col">功能</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>⌥⌘P</kbd></td><td><b>悬浮当前窗口</b><span>优先将前台应用最前方的普通窗口转为置顶浮窗；无录屏权限时唤起系统单窗选择器</span></td></tr>
+            <tr><td><kbd>⇧⌘S</kbd></td><td><b>截屏贴图</b><span>截取指定窗口或框选屏幕任意区域，生成跨桌面置顶的静态贴图</span></td></tr>
+            <tr><td><kbd>⇧⌘V</kbd></td><td><b>剪贴板贴图</b><span>将剪贴板中的图片，或复制的文本与代码片段转为置顶贴图</span></td></tr>
+            <tr><td><kbd>⇧⌘R</kbd></td><td><b>框选实时区域</b><span>拖拽框选屏幕局部，开启 60 FPS 实时更新的区域画中画</span></td></tr>
+            <tr><td><kbd>⇧⌘K</kbd></td><td><b>连接 VNC</b><span>打开远程桌面连接与主机库管理面板</span></td></tr>
+            <tr><td><kbd>⇧⌘P</kbd></td><td><b>切换全部鼠标穿透</b><span>一键开启或恢复所有运行中浮窗的点击穿透状态</span></td></tr>
+            <tr><td><kbd>⌃⌥H</kbd></td><td><b>按住临时隐藏全部浮窗</b><span>按住期间所有浮窗让开，松开按键后原位恢复原有穿透设置</span></td></tr>
+            <tr><td><kbd>⌘W</kbd></td><td><b>关闭当前悬浮窗</b><span>仅对当前选中的悬浮窗生效</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>鼠标与触控板</h3>
+        <p class="panel-note">拖动、双击与修饰键组合。</p>
+        <ul class="gesture-list">
+          <li><span class="gesture-key">⌥ + 滚轮</span><span>以浮窗中心为锚点，无级等比放大或缩小</span></li>
+          <li><span class="gesture-key">⌘ + 滚轮</span><span>无级调节浮窗透明度（25% – 100%）</span></li>
+          <li><span class="gesture-key">拖拽四角 / 四边</span><span>四角按画面真实比例等比无黑边缩放，按住 ⌥ 可自由拉伸；四边自由调整单边宽高</span></li>
+          <li><span class="gesture-key">双击顶部标题栏</span><span>在标准尺寸 480pt 与大尺寸 760pt 之间快速切换</span></li>
+          <li><span class="gesture-key">双击画面中央</span><span>本地窗口跳转到源应用；贴图与 VNC 浮窗贴合画面真实比例消除黑边</span></li>
+          <li><span class="gesture-key">互动模式拖动 &gt; 5pt</span><span>即使开启互动，也会无缝切换为移动浮窗位置</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>04 / 权限与隐私</p>
+      <h2 id="privacy-title">按需授权，<br>数据留在本机</h2>
+      <p class="lead">FloPiP 启动时不会主动弹出权限框。系统单窗选择器、剪贴板贴图与 VNC 直连都可以在零权限下使用。</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="permission-table">
+        <thead><tr><th scope="col">权限</th><th scope="col">级别</th><th scope="col">适用场景</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>免权限运行</td>
+            <td><span class="pill pill-free">无需权限</span></td>
+            <td>系统单窗选择器、剪贴板贴图、VNC 远程桌面直连（含远程键鼠互动与离线 OCR）。</td>
+          </tr>
+          <tr>
+            <td>屏幕录制</td>
+            <td><span class="pill">按需可选</span></td>
+            <td>枚举本地窗口与显示器、框选屏幕区域、窗口右上角一键悬浮直连，以及启用保活屏时按需授权。</td>
+          </tr>
+          <tr>
+            <td>辅助功能</td>
+            <td><span class="pill">按需可选</span></td>
+            <td>将本地浮窗的点击、滚轮与按键反向投递给源窗口；在其他应用前台监听全局快捷键；将源窗口移入或迁出保活屏。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-grid">
+      <article class="note-card">
+        <h4>本地处理</h4>
+        <p>屏幕捕获、截图贴图与 Vision OCR 全部在 Mac 本机内存中完成，不包含账号体系、云端上传或遥测统计。</p>
+      </article>
+      <article class="note-card">
+        <h4>VNC 网络安全</h4>
+        <p>RFB 协议本身不提供传输层全流量加密。跨公网连接远程主机时，请配合 SSH 隧道、WireGuard 或 Tailscale 等加密网络使用。</p>
+      </article>
+      <article class="note-card wide">
+        <h4>关于后台捕获与保活屏</h4>
+        <p>源窗口被最小化到 Dock、隐藏（⌘H）或源应用自身停止绘制时，macOS 会停止产出新纹理。保活屏可减少同桌面其他窗口遮挡带来的影响，但跨 Space、窗口最小化或源应用休眠时，浮窗仍会停在最后一帧并如实提示等待状态。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="wrap install-grid">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>05 / 开始使用</p>
+      <h2 id="install-title">从源码构建并运行</h2>
+      <p class="lead">准备一台 Apple 芯片的 Mac，在源码根目录执行构建脚本即可。脚本会自动编译、生成图标资源并完成本地签名。</p>
+      <ul class="req-list">
+        <li>Apple Silicon（arm64）Mac</li>
+        <li>macOS 15.0 Sequoia 或更新版本，部分窗口作用域特性需 15.2+</li>
+        <li>Xcode 16+ 或 Xcode Command Line Tools</li>
+      </ul>
+      <div class="doc-links">
+        <a class="doc-link" data-repo hidden>获取源码 <span aria-hidden="true">↗</span></a>
+        <a class="doc-link" data-repo-file="README.md" hidden>README</a>
+        <a class="doc-link" data-repo-file="TECHNICAL_ARCHITECTURE.md" hidden>技术架构</a>
+        <a class="doc-link" data-repo-file="Tests/FloatUXManual.md" hidden>手动验收清单</a>
+      </div>
+    </div>
+    <div class="install-side">
+      <div class="terminal">
+        <div class="terminal-head">
+          <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>bash — FloPiP</span>
+          <button type="button" id="copy" hidden>复制命令</button>
+        </div>
+        <pre><code id="commands">chmod +x build_app.sh
+./build_app.sh
+open FloPiP.app</code></pre>
+      </div>
+      <p id="copy-status" class="fine" aria-live="polite"></p>
+      <p class="install-note">build_app.sh 会编译 VirtualDisplayBridge 与 FloPiP Release 二进制，生成 AppIcon.icns / Assets.car 与 Info.plist，并完成本地代码签名打包。</p>
+      <p class="install-note">反馈问题时，建议附上 macOS 版本、源应用名称、捕获方式，以及浮窗停帧时源窗口所处的状态。</p>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="./assets/app-icon.png" width="30" height="30" alt="">FloPiP</a><span>MIT 开源许可证</span><a href="#main">回到顶部 ↑</a></footer>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./"><img src="./assets/app-icon.png" width="28" height="28" alt="">FloPiP</a>
+        <p>macOS 多窗口画中画、截图贴图与 VNC 远程桌面工作台。</p>
+      </div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <div class="footer-col">
+          <h4>产品</h4>
+          <a href="#features">核心特性</a>
+          <a href="#previews">界面预览</a>
+          <a href="#shortcuts">快捷键与手势</a>
+          <a href="#privacy">权限与隐私</a>
+        </div>
+        <div class="footer-col">
+          <h4>文档</h4>
+          <a data-repo-file="README.md" hidden>README</a>
+          <a data-repo-file="TECHNICAL_ARCHITECTURE.md" hidden>技术架构</a>
+          <a data-repo-file="Tests/FloatUXManual.md" hidden>手动验收清单</a>
+        </div>
+        <div class="footer-col">
+          <h4>项目</h4>
+          <a data-repo hidden>GitHub 仓库</a>
+          <a data-repo-file="LICENSE" hidden>MIT 许可证</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> FloPiP</span>
+      <span>免费开源 · 无需注册</span>
+      <a href="#main">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
