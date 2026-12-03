@@ -7,6 +7,11 @@ APP_NAME="FloPiP"
 # Keep the existing macOS app identity so preferences and permission records are not intentionally reset.
 BUNDLE_ID="com.openfloatmac.demo"
 MINIMUM_MACOS="15.0"
+BUILD_NUMBER="${FLOPIP_BUILD_NUMBER:-13}"
+if [[ ! "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+    echo "FLOPIP_BUILD_NUMBER must be a positive integer." >&2
+    exit 2
+fi
 OUTPUT_BUNDLE="$(pwd)/${APP_NAME}.app"
 # Do not expose an incomplete .app to Finder or replace the last successful build on failure.
 STAGING_DIR="$(mktemp -d "$(pwd)/.flopip-build.XXXXXX")"
@@ -75,7 +80,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<EOF
     <key>CFBundleShortVersionString</key>
     <string>1.4.0</string>
     <key>CFBundleVersion</key>
-    <string>13</string>
+    <string>${BUILD_NUMBER}</string>
     <key>LSMinimumSystemVersion</key>
     <string>${MINIMUM_MACOS}</string>
     <key>NSHighResolutionCapable</key>
