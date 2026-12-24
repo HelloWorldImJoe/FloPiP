@@ -18,6 +18,10 @@
 
 **FloPiP** 是一款免费、开源、无需注册的 macOS 桌面效率工具。它突破了系统原生 `AVPictureInPictureController` **只能同时开启单窗口、无法捕获任意应用或局部区域、不支持交互与截图贴图**的限制，将 **本地实时窗口/区域画中画**、**截图与剪贴板贴图（含离线 OCR）** 以及 **原生 RFB 协议 VNC 远程桌面** 融合在统一的跨桌面置顶浮窗工作台中。
 
+> 目前安装包未做开发者签名，macOS 可能会拦截安装或启动。请只在确认来源可信的前提下，在系统设置中允许打开，或参考 Apple 官方说明：https://support.apple.com/zh-cn/HT202491
+
+> 如果 macOS 仍提示应用已隔离，可执行：sudo xattr -r -d com.apple.quarantine /Applications/WorkFlowStudio.app。这个命令会移除隔离标记，请仅在信任该应用来源时使用。
+
 ## 界面预览
 
 ### 1. 悬浮窗工作台主界面（概览与多会话并发管理）
