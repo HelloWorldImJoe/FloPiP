@@ -20,7 +20,7 @@
 
 > 目前安装包未做开发者签名，macOS 可能会拦截安装或启动。请只在确认来源可信的前提下，在系统设置中允许打开，或参考 Apple 官方说明：https://support.apple.com/zh-cn/HT202491
 
-> 如果 macOS 仍提示应用已隔离，可执行：sudo xattr -r -d com.apple.quarantine /Applications/WorkFlowStudio.app。这个命令会移除隔离标记，请仅在信任该应用来源时使用。
+> 如果 macOS 仍提示应用已隔离，可执行：sudo xattr -r -d com.apple.quarantine /Applications/FloPiP.app。这个命令会移除隔离标记，请仅在信任该应用来源时使用。
 
 ## 界面预览
 
